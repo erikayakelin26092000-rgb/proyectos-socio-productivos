@@ -94,9 +94,9 @@ En CI (`.github/workflows/ci.yml`) se ejecutan lint, typecheck, tests en Chromiu
 ## Despliegue en GitHub Pages
 
 El sitio se publica con `.github/workflows/pages.yml` en cada push a `main` (o manualmente
-con **Actions → Deploy to GitHub Pages → Run workflow**). El workflow compila con
-`GITHUB_PAGES=true`, lo que fija `base` en `/proyectos-socio-productivos/`, y publica `dist`
-como artefacto de Pages.
+con **Actions → Deploy to GitHub Pages → Run workflow**). El workflow ejecuta los tests,
+compila con `GITHUB_PAGES=true` —lo que fija `base` en `/proyectos-socio-productivos/`— y
+publica `dist` como artefacto de Pages. Un test rojo bloquea el despliegue.
 
 Requisito único: en **Settings → Pages**, la fuente debe ser **GitHub Actions**. El workflow
 intenta habilitarla automáticamente; si el token no tiene permiso, actívala una vez a mano.
