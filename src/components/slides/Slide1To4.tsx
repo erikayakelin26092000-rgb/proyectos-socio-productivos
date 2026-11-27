@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { LAWS, PILLARS, PRINCIPLES } from '../../data/slideContent';
+import heroImage from '../../assets/hero-psp.webp';
 import { SlideShell } from '../ui/SlideShell';
 import type { SlideComponentProps } from './types';
 
@@ -82,7 +83,7 @@ export const Slide1Cover: React.FC<SlideComponentProps> = ({ onNext, onOpenIdeas
         <div className="lg:col-span-5">
           <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/30 group">
             <img 
-              src="/images/hero-psp.jpg" 
+              src={heroImage} 
               alt="Estudiantes trabajando en proyectos socioproductivos" 
               className="w-full h-56 sm:h-64 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-700"
             />

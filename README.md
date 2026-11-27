@@ -4,6 +4,8 @@ Presentación web de 13 láminas para orientar a estudiantes de 5to año sobre l
 Socioproductivos. Incluye notas del orador, trivia, guía del informe, banco de ideas y modo
 proyector.
 
+**Demo:** https://erikayakelin26092000-rgb.github.io/proyectos-socio-productivos/
+
 ## Stack
 
 - React 19 + TypeScript (strict)
@@ -38,6 +40,7 @@ src/
     ui/                     Modal, SlideShell, PhaseBanner, Card
     Header / Controls / SpeakerNotes / SlideViewer / modales
   utils/                    deck (escala), clipboard, audio, cn
+  assets/                   Imágenes WebP que Vite inlinea en el build
 tests/deck.spec.ts          Pruebas de comportamiento en navegador real
 ```
 
@@ -88,9 +91,21 @@ npm run build
 
 En CI (`.github/workflows/ci.yml`) se ejecutan lint, typecheck, tests en Chromium y build.
 
+## Despliegue en GitHub Pages
+
+El sitio se publica con `.github/workflows/pages.yml` en cada push a `main` (o manualmente
+con **Actions → Deploy to GitHub Pages → Run workflow**). El workflow compila con
+`GITHUB_PAGES=true`, lo que fija `base` en `/proyectos-socio-productivos/`, y publica `dist`
+como artefacto de Pages.
+
+Requisito único: en **Settings → Pages**, la fuente debe ser **GitHub Actions**. El workflow
+intenta habilitarla automáticamente; si el token no tiene permiso, actívala una vez a mano.
+
+URL publicada: https://erikayakelin26092000-rgb.github.io/proyectos-socio-productivos/
+
 ## Distribución offline
 
-`vite-plugin-singlefile` inserta el JS y el CSS en `dist/index.html`, pero **la app no es
-todavía autocontenida**: las imágenes de `public/images` se emiten como archivos aparte
-≈1 MB y las fuentes se cargan desde Google Fonts. Para usarla sin internet conviene importar
-las imágenes desde `src/assets` (convertidas a WebP) y servir las fuentes en local.
+`vite-plugin-singlefile` inserta el JS, el CSS y las dos imágenes WebP dentro de
+`dist/index.html` (≈950 kB), así que el build es un único archivo. La **única dependencia
+externa son las fuentes de Google Fonts**: para uso sin internet, sirve las fuentes en local.
+

@@ -8,6 +8,7 @@ import {
 import confetti from 'canvas-confetti';
 import { PROJECT_AREAS } from '../../data/projectIdeas';
 import { GOLDEN_RULES, MOMENTS } from '../../data/slideContent';
+import successImage from '../../assets/presentation-success.webp';
 import { Card } from '../ui/Card';
 import { PhaseBanner } from '../ui/PhaseBanner';
 import { SlideShell } from '../ui/SlideShell';
@@ -345,7 +346,7 @@ export const Slide13Cierre: React.FC<SlideComponentProps> = ({ onOpenQuiz, onOpe
         <div className="lg:col-span-5 space-y-3">
           <div className="relative rounded-xl overflow-hidden border border-amber-400/30 shadow-lg">
             <img 
-              src="/images/presentation-success.jpg" 
+              src={successImage} 
               alt="Celebración del proyecto socioproductivo" 
               className="w-full h-44 object-cover"
             />
