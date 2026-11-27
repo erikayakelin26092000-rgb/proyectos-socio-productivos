@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  /* Extra small text steps used by dense slide chrome. */
+  --text-3xs: 0.625rem;
+  --text-3xs--line-height: 0.875rem;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -9,7 +17,92 @@
   }
 }
 
-/* Custom Scrollbar */
+/*
+ * Projector text scale. Tailwind text utilities read these custom properties,
+ * so overriding them on the stage makes the A+ / A- controls actually resize
+ * slide typography without affecting the header and controls bar.
+ */
+.deck-stage {
+  --text-3xs: calc(0.625rem * var(--deck-scale, 1));
+  --text-3xs--line-height: calc(0.875rem * var(--deck-scale, 1));
+  --text-2xs: calc(0.6875rem * var(--deck-scale, 1));
+  --text-2xs--line-height: calc(1rem * var(--deck-scale, 1));
+  --text-xs: calc(0.75rem * var(--deck-scale, 1));
+  --text-xs--line-height: calc(1rem * var(--deck-scale, 1));
+  --text-sm: calc(0.875rem * var(--deck-scale, 1));
+  --text-sm--line-height: calc(1.25rem * var(--deck-scale, 1));
+  --text-base: calc(1rem * var(--deck-scale, 1));
+  --text-base--line-height: calc(1.5rem * var(--deck-scale, 1));
+  --text-lg: calc(1.125rem * var(--deck-scale, 1));
+  --text-lg--line-height: calc(1.75rem * var(--deck-scale, 1));
+  --text-xl: calc(1.25rem * var(--deck-scale, 1));
+  --text-xl--line-height: calc(1.75rem * var(--deck-scale, 1));
+  --text-2xl: calc(1.5rem * var(--deck-scale, 1));
+  --text-2xl--line-height: calc(2rem * var(--deck-scale, 1));
+  --text-3xl: calc(1.875rem * var(--deck-scale, 1));
+  --text-3xl--line-height: calc(2.25rem * var(--deck-scale, 1));
+  --text-4xl: calc(2.25rem * var(--deck-scale, 1));
+  --text-4xl--line-height: calc(2.5rem * var(--deck-scale, 1));
+  --text-5xl: calc(3rem * var(--deck-scale, 1));
+  --text-5xl--line-height: 1;
+  --text-6xl: calc(3.75rem * var(--deck-scale, 1));
+  --text-6xl--line-height: 1;
+}
+
+/* Native modal dialog: the browser owns focus, Esc and background inertness. */
+.deck-modal {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.deck-modal::backdrop {
+  background-color: rgb(2 6 23 / 0.8);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes deck-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+}
+
+@keyframes deck-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.deck-modal[open] {
+  animation: deck-dialog-in 160ms ease-out;
+}
+
+.deck-modal[open]::backdrop {
+  animation: deck-backdrop-in 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-modal[open],
+  .deck-modal[open]::backdrop {
+    animation: none;
+  }
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -23,22 +116,4 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
-
-.animate-float {
-  animation: floatSlow 4s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s ease-in-out infinite;
 }

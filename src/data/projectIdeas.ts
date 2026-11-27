@@ -1,7 +1,6 @@
 export interface ProjectIdea {
   id: string;
   area: string;
-  icon: string;
   title: string;
   problem: string;
   product: string;
@@ -11,20 +10,56 @@ export interface ProjectIdea {
   difficulty: 'Accesible' | 'Moderado' | 'Avanzado';
 }
 
-export const PROJECT_AREAS = [
-  { id: 'agro', name: 'Agroalimentaria', icon: 'Sprout', color: 'from-emerald-500 to-green-600', badge: 'Soberanía Alimentaria' },
-  { id: 'salud', name: 'Salud y Ambiente', icon: 'HeartPulse', color: 'from-cyan-500 to-blue-600', badge: 'Calidad de Vida' },
-  { id: 'tecno', name: 'Tecnológica', icon: 'Cpu', color: 'from-indigo-500 to-violet-600', badge: 'Soberanía Tecnológica' },
-  { id: 'artesanal', name: 'Artesanal y Cultural', icon: 'Palette', color: 'from-amber-500 to-orange-600', badge: 'Identidad y Patrimonio' },
-  { id: 'socioeco', name: 'Socioeconómica', icon: 'Coins', color: 'from-yellow-500 to-amber-600', badge: 'Economía Comunal' },
-  { id: 'comunitaria', name: 'Social y Comunitaria', icon: 'Users', color: 'from-rose-500 to-red-600', badge: 'Vida en Común' },
+export interface ProjectArea {
+  id: string;
+  name: string;
+  badge: string;
+  description: string;
+}
+
+export const PROJECT_AREAS: ProjectArea[] = [
+  {
+    id: 'agro',
+    name: 'Agroalimentaria',
+    badge: 'Soberanía Alimentaria',
+    description: 'Huertos, biofertilizantes, panadería, procesamiento de harinas y conservas.',
+  },
+  {
+    id: 'salud',
+    name: 'Salud y Ambiente',
+    badge: 'Calidad de Vida',
+    description: 'Reciclaje, filtros de agua, huertos medicinales, saneamiento y prevención.',
+  },
+  {
+    id: 'tecno',
+    name: 'Tecnológica',
+    badge: 'Soberanía Tecnológica',
+    description: 'Software libre Canaima, energía solar, electrónica, radio y robótica.',
+  },
+  {
+    id: 'artesanal',
+    name: 'Artesanal y Cultural',
+    badge: 'Identidad y Patrimonio',
+    description: 'Artesanías, rescate de memoria oral, fanzines, arte comunal y audiovisual.',
+  },
+  {
+    id: 'socioeco',
+    name: 'Socioeconómica',
+    badge: 'Economía Comunal',
+    description: 'Trueque escolar, cooperativas de útiles, bancos comunal-escolares y ferias.',
+  },
+  {
+    id: 'comunitaria',
+    name: 'Social y Comunitaria',
+    badge: 'Vida en Común',
+    description: 'Alfabetización digital a abuelos, recuperación de parques y canchas.',
+  },
 ];
 
 export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p1',
     area: 'Agroalimentaria',
-    icon: 'Sprout',
     title: 'Huerto Escolar Agroecológico de Plantas Medicinales y Hortalizas',
     problem: 'Espacios ociosos en el liceo y necesidad de condimentos e infusiones naturales en el comedor escolar.',
     product: 'Canteros productivos con orégano, albahaca, cilantro y plantas medicinales deshidratadas envasadas artesanalmente.',
@@ -36,7 +71,6 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p2',
     area: 'Agroalimentaria',
-    icon: 'UtensilsCrossed',
     title: 'Elaboración Artesanal de Harinas Alternativas (Yuca y Plátano)',
     problem: 'Altos costos de harinas comerciales de trigo en la comunidad y pérdida de cosechas locales de plátano/yuca.',
     product: 'Paquetes de 500g de harina nutritiva libre de gluten con recetario tradicional ilustrado.',
@@ -48,7 +82,6 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p3',
     area: 'Salud y Ambiente',
-    icon: 'Recycle',
     title: 'Planta de Compostaje Escolar y Reducción de Desechos Orgánicos',
     problem: 'Acumulación de restos de comida en el comedor y hojas secas quemadas que contaminan el aire.',
     product: 'Abono orgánico tipo compost y humus de lombriz empacado en bolsas biodegradables.',
@@ -60,7 +93,6 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p4',
     area: 'Salud y Ambiente',
-    icon: 'Droplet',
     title: 'Filtro Casero de Bioarena para Purificación de Aguas de Lluvia',
     problem: 'Interrupciones en el suministro continuo de agua potable para lavado de manos y limpieza en el plantel.',
     product: 'Sistema modular de captación y biofiltro de arena, grava y carbón activado con guía de mantenimiento.',
@@ -72,7 +104,6 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p5',
     area: 'Tecnológica',
-    icon: 'Laptop',
     title: 'Recuperación de Computadoras y Centro Comunitario de Software Libre (Canaima)',
     problem: 'Equipos Canaima y computadoras del laboratorio del liceo desconfiguradas o en desuso.',
     product: 'Taller de servicio técnico estudiantil, instalación de Canaima GNU/Linux y manual básico de usuario.',
@@ -84,7 +115,6 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p6',
     area: 'Tecnológica',
-    icon: 'Sun',
     title: 'Estación de Carga Solar para Teléfonos y Linternas en Espacio Comunitario',
     problem: 'Cortes eléctricos repentinos que dejan incomunicados a los vecinos y sin luz para estudiar de noche.',
     product: 'Módulo solar fotovoltaico de 50W con tomas USB múltiples y batería recargable instalada en el consejo comunal.',
@@ -96,7 +126,6 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p7',
     area: 'Artesanal y Cultural',
-    icon: 'BookOpen',
     title: 'Rescate de la Memoria Histórica y Tradiciones del Barrio en Podcast y Fanzine',
     problem: 'Desconocimiento de los orígenes de la comunidad por parte de los jóvenes y pérdida de relatos de los abuelos.',
     product: 'Fanzine impreso ilustrado y serie de 4 episodios en audio digital transmitidos por radio comunitaria.',
@@ -108,7 +137,6 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p8',
     area: 'Socioeconómica',
-    icon: 'Store',
     title: 'Banco Escolar de Trueque de Uniformes, Libros y Útiles Escolares',
     problem: 'Dificultades económicas en familias para renovar camisas, pantalones y textos escolares al inicio de año.',
     product: 'Reglamento, inventario digitalizado y jornadas semestrales de intercambio solidario de uniformes y útiles.',
@@ -120,7 +148,6 @@ export const PROJECT_IDEAS: ProjectIdea[] = [
   {
     id: 'p9',
     area: 'Social y Comunitaria',
-    icon: 'HeartHandshake',
     title: 'Brigada Estudiantil de Alfabetización Digital para Adultos Mayores',
     problem: 'Abuelos y adultos mayores con dificultades para consultar pensiones en línea, trámites de salud y mensajería.',
     product: 'Guía práctica en letras grandes y talleres semanales personalizados de uso de smartphone y banca en línea.',

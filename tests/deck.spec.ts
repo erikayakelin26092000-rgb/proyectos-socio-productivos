@@ -31,6 +31,20 @@ test('advances and rewinds with the keyboard', async ({ page }) => {
   await expect(currentSlideStatus(page)).toContainText('Lámina 1 de 13');
 });
 
+test('walks every registered slide in order and returns home', async ({ page }) => {
+  await page.goto('/');
+
+  for (let slideNumber = 1; slideNumber <= 13; slideNumber += 1) {
+    await expect(currentSlideStatus(page)).toContainText(`Lámina ${slideNumber} de 13`);
+    if (slideNumber < 13) await page.keyboard.press('ArrowRight');
+  }
+
+  await expect(currentSlideStatus(page)).toContainText('¡Manos a la obra!');
+
+  await page.keyboard.press('Home');
+  await expect(currentSlideStatus(page)).toContainText('Lámina 1 de 13');
+});
+
 test('does not change slides while a modal is open', async ({ page }) => {
   await page.goto('/');
 
@@ -81,6 +95,7 @@ test('jumps to a slide from the grid view', async ({ page }) => {
 
 test('toggles the speaker notes with the N key and closes them with Escape', async ({ page }) => {
   await page.goto('/');
+  await expect(currentSlideStatus(page)).toContainText('Lámina 1 de 13');
 
   await page.keyboard.press('n');
   const notes = page.getByRole('complementary', { name: /notas del orador/i });

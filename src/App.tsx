@@ -1,135 +1,157 @@
-import { useState, useEffect, useCallback } from 'react';
-import { SLIDES_DATA } from './data/slidesData';
-import { Header } from './components/Header';
+import { useCallback, useEffect, useState } from 'react';
 import { Controls } from './components/Controls';
-import { SpeakerNotes } from './components/SpeakerNotes';
-import { SlideViewer } from './components/SlideViewer';
+import { GuideModal } from './components/GuideModal';
 import { GridViewModal } from './components/GridViewModal';
+import { Header } from './components/Header';
 import { IdeaGeneratorModal } from './components/IdeaGeneratorModal';
 import { QuizModal } from './components/QuizModal';
-import { GuideModal } from './components/GuideModal';
+import { SpeakerNotes } from './components/SpeakerNotes';
+import { SlideViewer } from './components/SlideViewer';
+import { SLIDES } from './slides';
 import { sounds } from './utils/audio';
+import { MAX_FONT_LEVEL, MIN_FONT_LEVEL } from './utils/deck';
+
+type ModalId = 'grid' | 'ideas' | 'quiz' | 'guide';
 
 export function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isNotesOpen, setIsNotesOpen] = useState(false);
-  const [isGridOpen, setIsGridOpen] = useState(false);
-  const [isIdeasOpen, setIsIdeasOpen] = useState(false);
-  const [isQuizOpen, setIsQuizOpen] = useState(false);
-  const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const [activeModal, setActiveModal] = useState<ModalId | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [fontSizeLevel, setFontSizeLevel] = useState(0); // -1, 0, 1, 2
+  const [fontSizeLevel, setFontSizeLevel] = useState(0);
 
-  const totalSlides = SLIDES_DATA.length;
+  const totalSlides = SLIDES.length;
+  const current = SLIDES[currentSlide];
 
-  // Sound sync
   const toggleSound = () => {
-    sounds.enabled = !soundEnabled;
-    setSoundEnabled(!soundEnabled);
+    const nextEnabled = !soundEnabled;
+    sounds.enabled = nextEnabled;
+    setSoundEnabled(nextEnabled);
   };
 
   const handleNext = useCallback(() => {
     if (currentSlide < totalSlides - 1) {
-      setCurrentSlide((prev) => prev + 1);
+      setCurrentSlide(currentSlide + 1);
       sounds.playSlideChange();
     }
   }, [currentSlide, totalSlides]);
 
   const handlePrev = useCallback(() => {
     if (currentSlide > 0) {
-      setCurrentSlide((prev) => prev - 1);
+      setCurrentSlide(currentSlide - 1);
       sounds.playSlideChange();
     }
   }, [currentSlide]);
 
-  const handleJumpToSlide = (idx: number) => {
-    if (idx >= 0 && idx < totalSlides) {
-      setCurrentSlide(idx);
+  const handleJumpToSlide = useCallback(
+    (index: number) => {
+      if (index < 0 || index >= totalSlides) return;
+      setCurrentSlide(index);
       sounds.playSlideChange();
-    }
-  };
+    },
+    [totalSlides],
+  );
 
-  // Keyboard navigation
+  // Keyboard navigation. While a native modal dialog is open it owns Escape,
+  // focus and background inertness, so the deck must not react.
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't trigger if user is typing inside an input
-      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)) {
-        return;
-      }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target;
+      const isTyping =
+        target instanceof HTMLElement &&
+        (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+      if (isTyping) return;
 
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-        e.preventDefault();
-        handleNext();
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-        e.preventDefault();
-        handlePrev();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        handleJumpToSlide(0);
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        handleJumpToSlide(totalSlides - 1);
-      } else if (e.key === 'n' || e.key === 'N') {
-        setIsNotesOpen((prev) => !prev);
-      } else if (e.key === 'g' || e.key === 'G') {
-        setIsGridOpen((prev) => !prev);
-      } else if (e.key === 'Escape') {
-        setIsGridOpen(false);
-        setIsIdeasOpen(false);
-        setIsQuizOpen(false);
-        setIsGuideOpen(false);
+      // The native dialog is the source of truth: while one is open it owns the
+      // keyboard. Checking it directly avoids racing React state after Escape.
+      if (document.querySelector('dialog[open]')) return;
+
+      switch (event.key) {
+        case 'ArrowRight':
+        case 'PageDown':
+        case ' ':
+          event.preventDefault();
+          handleNext();
+          break;
+        case 'ArrowLeft':
+        case 'PageUp':
+          event.preventDefault();
+          handlePrev();
+          break;
+        case 'Home':
+          event.preventDefault();
+          handleJumpToSlide(0);
+          break;
+        case 'End':
+          event.preventDefault();
+          handleJumpToSlide(totalSlides - 1);
+          break;
+        case 'n':
+        case 'N':
+          setIsNotesOpen((open) => !open);
+          break;
+        case 'g':
+        case 'G':
+          setActiveModal((modal) => (modal === 'grid' ? null : 'grid'));
+          break;
+        case 'Escape':
+          setIsNotesOpen(false);
+          break;
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleNext, handlePrev, totalSlides]);
+  }, [handleJumpToSlide, handleNext, handlePrev, totalSlides]);
 
   const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+  const closeModal = () => setActiveModal(null);
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-900 font-sans select-none">
-      {/* Header */}
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-900 font-sans">
+      <p className="sr-only" role="status" aria-atomic="true">
+        Lámina {currentSlide + 1} de {totalSlides}: {current.title}
+      </p>
+
       <Header
         currentSlide={currentSlide}
         totalSlides={totalSlides}
-        onOpenIdeas={() => setIsIdeasOpen(true)}
-        onOpenQuiz={() => setIsQuizOpen(true)}
-        onOpenGuide={() => setIsGuideOpen(true)}
-        onToggleGrid={() => setIsGridOpen((prev) => !prev)}
-        isGridOpen={isGridOpen}
+        onOpenIdeas={() => setActiveModal('ideas')}
+        onOpenQuiz={() => setActiveModal('quiz')}
+        onOpenGuide={() => setActiveModal('guide')}
+        onToggleGrid={() =>
+          setActiveModal((modal) => (modal === 'grid' ? null : 'grid'))
+        }
+        isGridOpen={activeModal === 'grid'}
         soundEnabled={soundEnabled}
         onToggleSound={toggleSound}
       />
 
-      {/* Global Presentation Progress Bar */}
-      <div className="h-1 w-full bg-slate-800 flex-shrink-0">
-        <div 
+      {/* Global presentation progress bar */}
+      <div className="h-1 w-full flex-shrink-0 bg-slate-800">
+        <div
           className="h-full bg-gradient-to-r from-amber-400 via-blue-500 to-amber-400 transition-all duration-300"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
 
-      {/* Stage (Slide Viewer) */}
       <SlideViewer
         currentSlide={currentSlide}
         onNext={handleNext}
-        onOpenIdeas={() => setIsIdeasOpen(true)}
-        onOpenGuide={() => setIsGuideOpen(true)}
-        onOpenQuiz={() => setIsQuizOpen(true)}
+        onOpenIdeas={() => setActiveModal('ideas')}
+        onOpenGuide={() => setActiveModal('guide')}
+        onOpenQuiz={() => setActiveModal('quiz')}
         fontSizeLevel={fontSizeLevel}
       />
 
-      {/* Speaker Notes Drawer (Collapsible) */}
       <SpeakerNotes
         isOpen={isNotesOpen}
         onClose={() => setIsNotesOpen(false)}
         slideNumber={currentSlide + 1}
         totalSlides={totalSlides}
-        note={SLIDES_DATA[currentSlide]?.speakerNote || ''}
+        note={current.speakerNote}
       />
 
-      {/* Bottom Controls Bar */}
       <Controls
         currentSlide={currentSlide}
         totalSlides={totalSlides}
@@ -137,34 +159,29 @@ export function App() {
         onNext={handleNext}
         onJumpToSlide={handleJumpToSlide}
         isNotesOpen={isNotesOpen}
-        onToggleNotes={() => setIsNotesOpen((prev) => !prev)}
+        onToggleNotes={() => setIsNotesOpen((open) => !open)}
         fontSizeLevel={fontSizeLevel}
-        onIncreaseFontSize={() => setFontSizeLevel((prev) => Math.min(prev + 1, 2))}
-        onDecreaseFontSize={() => setFontSizeLevel((prev) => Math.max(prev - 1, -1))}
+        onIncreaseFontSize={() =>
+          setFontSizeLevel((level) => Math.min(level + 1, MAX_FONT_LEVEL))
+        }
+        onDecreaseFontSize={() =>
+          setFontSizeLevel((level) => Math.max(level - 1, MIN_FONT_LEVEL))
+        }
       />
 
-      {/* Interactive Modals */}
+      {/* Interactive modals */}
       <GridViewModal
-        isOpen={isGridOpen}
-        onClose={() => setIsGridOpen(false)}
+        isOpen={activeModal === 'grid'}
+        onClose={closeModal}
         currentSlide={currentSlide}
         onSelectSlide={handleJumpToSlide}
       />
 
-      <IdeaGeneratorModal
-        isOpen={isIdeasOpen}
-        onClose={() => setIsIdeasOpen(false)}
-      />
+      <IdeaGeneratorModal isOpen={activeModal === 'ideas'} onClose={closeModal} />
 
-      <QuizModal
-        isOpen={isQuizOpen}
-        onClose={() => setIsQuizOpen(false)}
-      />
+      <QuizModal isOpen={activeModal === 'quiz'} onClose={closeModal} />
 
-      <GuideModal
-        isOpen={isGuideOpen}
-        onClose={() => setIsGuideOpen(false)}
-      />
+      <GuideModal isOpen={activeModal === 'guide'} onClose={closeModal} />
     </div>
   );
 }
