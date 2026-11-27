@@ -1,5 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
+// Locally we use the installed Google Chrome; CI installs Playwright's Chromium.
+const browserChannel = process.env.CI ? undefined : ('chrome' as const);
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -8,7 +11,7 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',
-    channel: 'chrome',
+    channel: browserChannel,
     trace: 'on-first-retry',
     launchOptions: {
       args: process.env.CI ? ['--no-sandbox'] : [],
