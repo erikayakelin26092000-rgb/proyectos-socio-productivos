@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Check, Copy, FileText, Printer, Sparkles, X } from 'lucide-react';
+import { Check, Copy, FileText, MessageCircle, Printer, Sparkles, X } from 'lucide-react';
 import { GOLDEN_TIPS, GUIDE_SECTIONS } from '../data/guideTemplate';
+import { INSTITUTION, WHATSAPP_URL } from '../data/institution';
 import { copyText } from '../utils/clipboard';
 import { Modal } from './ui/Modal';
 
@@ -93,6 +94,52 @@ export function GuideModal({ isOpen, onClose }: GuideModalProps) {
 
       {/* Content */}
       <div className="flex-1 space-y-5 overflow-y-auto bg-slate-50 p-4 sm:p-6">
+        {/* Institutional data used on the report cover */}
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+          <h2 className="text-xs font-bold uppercase tracking-wide text-blue-900">
+            Datos institucionales para la portada
+          </h2>
+          <dl className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 text-xs sm:grid-cols-2">
+            <div>
+              <dt className="text-2xs font-semibold uppercase text-blue-700">Institución</dt>
+              <dd className="text-slate-800">{INSTITUTION.name}</dd>
+            </div>
+            <div>
+              <dt className="text-2xs font-semibold uppercase text-blue-700">Localidad</dt>
+              <dd className="text-slate-800">{INSTITUTION.location}</dd>
+            </div>
+            <div>
+              <dt className="text-2xs font-semibold uppercase text-blue-700">Tutor</dt>
+              <dd className="text-slate-800">{INSTITUTION.tutor}</dd>
+            </div>
+            <div>
+              <dt className="text-2xs font-semibold uppercase text-blue-700">Directora</dt>
+              <dd className="text-slate-800">{INSTITUTION.director}</dd>
+            </div>
+            <div>
+              <dt className="text-2xs font-semibold uppercase text-blue-700">
+                Docente guía de {INSTITUTION.grade}
+              </dt>
+              <dd className="text-slate-800">{INSTITUTION.gradeTeacher}</dd>
+            </div>
+            <div>
+              <dt className="text-2xs font-semibold uppercase text-blue-700">Contacto</dt>
+              <dd>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Escribir por WhatsApp a ${INSTITUTION.tutor} al ${INSTITUTION.whatsapp.display}`}
+                  className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-800"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  WhatsApp {INSTITUTION.whatsapp.display}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
         {GUIDE_SECTIONS.map((section) => (
           <div
             key={section.phase}

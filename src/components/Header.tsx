@@ -11,6 +11,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { INSTITUTION } from '../data/institution';
 
 interface HeaderProps {
   currentSlide: number;
@@ -97,8 +98,8 @@ export function Header({
                 MPPE
               </span>
             </div>
-            <p className="hidden text-2xs text-slate-400 sm:block">
-              Educación Media · República Bolivariana de Venezuela
+            <p className="hidden text-2xs text-slate-400 sm:block" title={INSTITUTION.location}>
+              {INSTITUTION.name} · {INSTITUTION.grade}
             </p>
           </div>
         </div>

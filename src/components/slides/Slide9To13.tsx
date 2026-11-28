@@ -3,11 +3,12 @@ import {
   Camera, FileSpreadsheet, ShieldAlert, Users, 
   Award, CheckCircle2, Megaphone, HelpCircle, 
   Sparkles, RefreshCw, Layers, 
-  PartyPopper, FileText
+  PartyPopper, FileText, MessageCircle
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PROJECT_AREAS } from '../../data/projectIdeas';
 import { GOLDEN_RULES, MOMENTS } from '../../data/slideContent';
+import { INSTITUTION, WHATSAPP_URL } from '../../data/institution';
 import successImage from '../../assets/presentation-success.webp';
 import { Card } from '../ui/Card';
 import { PhaseBanner } from '../ui/PhaseBanner';
@@ -380,6 +381,38 @@ export const Slide13Cierre: React.FC<SlideComponentProps> = ({ onOpenQuiz, onOpe
               </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Institutional credits */}
+      <div className="relative z-10 mt-3 grid grid-cols-1 gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-2xs sm:grid-cols-3">
+        <div>
+          <p className="font-bold text-amber-300">{INSTITUTION.name}</p>
+          <p className="text-blue-200/80">{INSTITUTION.location}</p>
+        </div>
+        <div className="sm:border-x sm:border-white/10 sm:px-3">
+          <p>
+            <span className="text-slate-400">Tutor:</span> {INSTITUTION.tutor}
+          </p>
+          <p>
+            <span className="text-slate-400">Directora:</span> {INSTITUTION.director}
+          </p>
+          <p>
+            <span className="text-slate-400">Docente guía:</span> {INSTITUTION.gradeTeacher}
+          </p>
+        </div>
+        <div className="flex flex-col justify-center sm:items-end">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Escribir por WhatsApp a ${INSTITUTION.tutor} al ${INSTITUTION.whatsapp.display}`}
+            className="inline-flex items-center gap-1.5 font-semibold text-emerald-300 transition-colors hover:text-emerald-200"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            WhatsApp: {INSTITUTION.whatsapp.display}
+          </a>
+          <span className="text-slate-400">Contacto del tutor</span>
         </div>
       </div>
 

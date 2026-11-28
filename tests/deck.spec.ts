@@ -93,6 +93,21 @@ test('jumps to a slide from the grid view', async ({ page }) => {
   await expect(currentSlideStatus(page)).toContainText('Lámina 3 de 13');
 });
 
+test('shows institutional credits and a WhatsApp contact', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByText('Unidad Educativa Hijos de Luz').first()).toBeVisible();
+  await expect(page.getByText('Elvis Polanco').first()).toBeVisible();
+  await expect(
+    page.getByText('Bucaral, Flor Amarillo, Valencia, Edo. Carabobo').first(),
+  ).toBeVisible();
+
+  const whatsapp = page.getByRole('link', { name: /whatsapp/i }).first();
+  await expect(whatsapp).toBeVisible();
+  await expect(whatsapp).toHaveAttribute('href', 'https://wa.me/584144719804');
+  await expect(whatsapp).toHaveAttribute('target', '_blank');
+});
+
 test('toggles the speaker notes with the N key and closes them with Escape', async ({ page }) => {
   await page.goto('/');
   await expect(currentSlideStatus(page)).toContainText('Lámina 1 de 13');

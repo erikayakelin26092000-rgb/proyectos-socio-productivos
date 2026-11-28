@@ -18,6 +18,7 @@ import {
   Slide12AreasYEjemplos,
   Slide13Cierre,
 } from './components/slides/Slide9To13';
+import { INSTITUTION } from './data/institution';
 
 export type SlideVariant = 'cover' | 'content' | 'closing';
 
@@ -44,8 +45,7 @@ export const SLIDES: SlideDefinition[] = [
     title: 'Proyectos Socioproductivos',
     variant: 'cover',
     component: Slide1Cover,
-    speakerNote:
-      'Bienvenida. Saludar al grupo y presentarse. Explicar que esta presentación tiene como finalidad orientar a los y las estudiantes de quinto año sobre los Proyectos Socioproductivos, requisito exigido por el Ministerio del Poder Popular para la Educación para optar al título de Bachiller o Bachillera. Indicar que la presentación tiene trece diapositivas y durará aproximadamente veinte minutos. Invitar a tomar notas y a hacer preguntas al final.',
+    speakerNote: `Bienvenida. Saludar al grupo, presentarse como tutor del proyecto (${INSTITUTION.tutor}) y agradecer el acompañamiento de la directora ${INSTITUTION.director} y del docente guía de ${INSTITUTION.grade} ${INSTITUTION.gradeTeacher}. Explicar que esta presentación tiene como finalidad orientar a los y las estudiantes de quinto año sobre los Proyectos Socioproductivos, requisito exigido por el Ministerio del Poder Popular para la Educación para optar al título de Bachiller o Bachillera. Indicar que la presentación tiene trece diapositivas y durará aproximadamente veinte minutos. Invitar a tomar notas y a hacer preguntas al final.`,
   },
   {
     id: 2,

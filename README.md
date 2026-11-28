@@ -6,6 +6,15 @@ proyector.
 
 **Demo:** https://erikayakelin26092000-rgb.github.io/proyectos-socio-productivos/
 
+## Créditos
+
+- **Tutor:** Elvis Polanco
+- **Institución:** Unidad Educativa Hijos de Luz
+- **Localidad:** Bucaral, Flor Amarillo, Valencia, Edo. Carabobo
+- **Directora:** Iris de Mujica
+- **Docente guía de 5to año:** Jose Guevara
+- **WhatsApp:** [0414-471-9804](https://wa.me/584144719804)
+
 ## Stack
 
 - React 19 + TypeScript (strict)
@@ -32,6 +41,7 @@ src/
   slides.ts                 Registro único: orden, metadatos, notas y componente
   data/
     slideContent.ts         Contenido educativo de las láminas
+    institution.ts          Datos del tutor, institución y contacto
     quizData.ts             Preguntas de la trivia
     guideTemplate.ts        Estructura del informe y consejos
     projectIdeas.ts         Banco de ideas y áreas

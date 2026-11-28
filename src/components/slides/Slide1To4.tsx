@@ -4,19 +4,21 @@ import {
   BookOpen,
   FileText,
   GraduationCap,
+  MessageCircle,
   Play,
   Scale,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { LAWS, PILLARS, PRINCIPLES } from '../../data/slideContent';
+import { INSTITUTION, WHATSAPP_URL } from '../../data/institution';
 import heroImage from '../../assets/hero-psp.webp';
 import { SlideShell } from '../ui/SlideShell';
 import type { SlideComponentProps } from './types';
 
 export const Slide1Cover: React.FC<SlideComponentProps> = ({ onNext, onOpenIdeas, onOpenGuide }) => {
   return (
-    <div className="relative min-h-full flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-6 md:p-10 shadow-2xl border border-blue-800/40">
+    <div className="relative min-h-full flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-5 md:p-8 shadow-2xl border border-blue-800/40">
       {/* Background glow and subtle patterns */}
       <div className="absolute -top-32 -right-32 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none" />
@@ -30,18 +32,23 @@ export const Slide1Cover: React.FC<SlideComponentProps> = ({ onNext, onOpenIdeas
         </div>
         <div className="flex items-center gap-2 text-xs text-blue-200/80 bg-white/5 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-sm">
           <GraduationCap className="w-3.5 h-3.5 text-amber-300" />
-          <span>5to Año de Bachillerato</span>
+          <span>{INSTITUTION.grade} de Bachillerato</span>
         </div>
       </div>
 
       {/* Main Content Grid */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 my-auto items-center py-4">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 my-auto items-center py-2">
         <div className="lg:col-span-7 space-y-4">
           <div className="space-y-2">
-            <span className="inline-block text-amber-400 font-bold text-xs md:text-sm tracking-widest uppercase">
-              Orientación Pedagógica Institucional
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-none">
+            <div className="space-y-0.5">
+              <span className="inline-block text-amber-400 font-bold text-xs md:text-sm tracking-widest uppercase">
+                {INSTITUTION.name}
+              </span>
+              <p className="text-2xs md:text-xs font-medium text-blue-200/80">
+                {INSTITUTION.location}
+              </p>
+            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl 2xl:text-6xl font-extrabold tracking-tight text-white leading-none">
               Proyectos <br className="hidden sm:inline" />
               <span className="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                 Socioproductivos
@@ -49,7 +56,7 @@ export const Slide1Cover: React.FC<SlideComponentProps> = ({ onNext, onOpenIdeas
             </h1>
           </div>
 
-          <p className="text-base sm:text-lg text-blue-100/90 max-w-xl font-normal leading-relaxed">
+          <p className="text-base 2xl:text-lg text-blue-100/90 max-w-xl font-normal leading-relaxed">
             Una estrategia pedagógica transformadora para la formación integral del nuevo republicano y republicana. 
             Aprende haciendo y transforma tu comunidad.
           </p>
@@ -57,21 +64,21 @@ export const Slide1Cover: React.FC<SlideComponentProps> = ({ onNext, onOpenIdeas
           <div className="pt-2 flex flex-wrap gap-3">
             <button
               onClick={onNext}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-400/20 hover:brightness-110 active:scale-95 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-400/20 hover:brightness-110 active:scale-95 transition-all"
             >
               <Play className="w-4 h-4 fill-current" />
               Comenzar Presentación
             </button>
             <button
               onClick={onOpenIdeas}
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/15 backdrop-blur-md transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/15 backdrop-blur-md transition-all"
             >
               <Sparkles className="w-4 h-4 text-amber-300" />
               Generador de Ideas
             </button>
             <button
               onClick={onOpenGuide}
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 text-blue-200 hover:text-white font-medium text-sm border border-blue-400/30 backdrop-blur-md transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 text-blue-200 hover:text-white font-medium text-sm border border-blue-400/30 backdrop-blur-md transition-all"
             >
               <FileText className="w-4 h-4 text-blue-300" />
               Estructura del Informe
@@ -100,23 +107,38 @@ export const Slide1Cover: React.FC<SlideComponentProps> = ({ onNext, onOpenIdeas
         </div>
       </div>
 
-      {/* Footer Badges */}
-      <div className="relative z-10 pt-4 border-t border-blue-800/40 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-        <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-          <span className="block text-amber-300 font-extrabold text-lg leading-tight">4 Fases</span>
-          <span className="text-2xs text-blue-200">Metodológicas</span>
+      {/* Institutional credits */}
+      <div className="relative z-10 pt-3 border-t border-blue-800/40 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div className="p-2 rounded-xl bg-white/5 border border-white/10">
+          <span className="block text-amber-300 font-extrabold text-base sm:text-lg leading-tight">
+            {INSTITUTION.tutor}
+          </span>
+          <span className="text-2xs text-blue-200">Tutor del proyecto</span>
         </div>
-        <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-          <span className="block text-amber-300 font-extrabold text-lg leading-tight">1 Año</span>
-          <span className="text-2xs text-blue-200">Escolar Completo</span>
+        <div className="p-2 rounded-xl bg-white/5 border border-white/10">
+          <span className="block text-amber-300 font-extrabold text-base sm:text-lg leading-tight">
+            {INSTITUTION.director}
+          </span>
+          <span className="text-2xs text-blue-200">Directora institucional</span>
         </div>
-        <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-          <span className="block text-amber-300 font-extrabold text-lg leading-tight">3 Actores</span>
-          <span className="text-2xs text-blue-200">Liceo, Alumno y Comuna</span>
+        <div className="p-2 rounded-xl bg-white/5 border border-white/10">
+          <span className="block text-amber-300 font-extrabold text-base sm:text-lg leading-tight">
+            {INSTITUTION.gradeTeacher}
+          </span>
+          <span className="text-2xs text-blue-200">Docente guía {INSTITUTION.grade}</span>
         </div>
-        <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-          <span className="block text-amber-300 font-extrabold text-lg leading-tight">100%</span>
-          <span className="text-2xs text-blue-200">Impacto Comunitario</span>
+        <div className="p-2 rounded-xl bg-white/5 border border-white/10">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Escribir por WhatsApp a ${INSTITUTION.tutor} al ${INSTITUTION.whatsapp.display}`}
+            className="inline-flex items-center justify-center gap-1 text-base sm:text-lg font-extrabold leading-tight text-emerald-300 transition-colors hover:text-emerald-200"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            {INSTITUTION.whatsapp.display}
+          </a>
+          <span className="block text-2xs text-blue-200">WhatsApp del tutor</span>
         </div>
       </div>
     </div>
